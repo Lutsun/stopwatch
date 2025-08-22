@@ -1,0 +1,83 @@
+<!doctype html> 
+<html> 
+<head> 
+<title>Chronomètre</title> 
+<meta charset="utf-8"> 
+<link rel="stylesheet" href="chrono.css">
+</head> 
+<body> 
+<div class="chronometre"> 
+  <div class="tim"> 
+   <span >0 h</span> : 
+   <span >0 min</span> : 
+   <span >0 s</span> : 
+   <span >0 ms</span> 
+  </div> 
+  <button id="start" onclick="start()">Start</button> 
+  <button id="stop" onclick="stop()" >Stop</button> 
+  <button id="reset" onclick="reset()" >Reset</button> 
+</div> 
+
+<script>
+
+/* une fonction "update_chrono()" qui permet d’incrémenter le nombre de 
+millisecondes , secondes , minutes , et des heures */
+
+let h = 0;
+let m = 0;
+let s = 0;
+let ms = 0;
+let timer;
+
+function update_chrono(){ 
+  ms++; 
+  if(ms >= 10){ 
+    ms = 0; 
+    s++; 
+  } 
+  if(s >= 60){ 
+    s = 0; 
+    m++; 
+  } 
+  if(m >= 60){ 
+    m = 0; 
+    h++; 
+  } 
+  document.getElementsByClassName('tim')[0].innerHTML = h + ' h : ' + m + ' min : ' + s + ' s : ' + ms + ' ms'; 
+}
+  
+/* une fonction "start" qui appelle d'une manière répétitive la fonction 
+ update_chrono via la fonction setInterval avec une cadence de 100 ms */
+
+function start(){ 
+  timer = setInterval(update_chrono, 100);
+}
+
+/* Une fonction "stop" qui arrête le traitement de setInterval */
+
+function stop(){ 
+  clearInterval(timer);
+}
+
+/* Une fonction "reset" qui permet de remettre à zéro les variables h, m, s, ms */
+
+function reset(){ 
+  stop(); 
+  h = 0; 
+  m = 0; 
+  s = 0; 
+  ms = 0; 
+  document.getElementsByClassName('tim')[0].innerHTML = h + ' h : ' + m + ' min : ' + s + ' s : ' + ms + ' ms'; 
+}
+
+/* Une fonction qui a chaque 3 secondes fait un bruit */
+
+function beep() {
+  var snd = new Audio("beep.mp3");
+  snd.play();
+}
+setInterval(beep, 1000);
+
+</script>
+</body> 
+</html>
